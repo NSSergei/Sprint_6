@@ -1,0 +1,65 @@
+package train;
+
+import group.*;
+import time.*;
+
+import java.util.Objects;
+
+
+public class TrainingSession {
+
+    //группа
+    private Group group;
+    //тренер
+    private Coach coach;
+    //день недели
+    private DayOfWeek dayOfWeek;
+    //время начала занятия
+    private TimeOfDay timeOfDay;
+
+    public TrainingSession(Group group, Coach coach, DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
+        this.group = group;
+        this.coach = coach;
+        this.dayOfWeek = dayOfWeek;
+        this.timeOfDay = timeOfDay;
+    }
+
+    public Group getGroup() {
+        return this.group;
+    }
+
+    public Coach getCoach() {
+        return this.coach;
+    }
+
+    public DayOfWeek getDayOfWeek() {
+        return this.dayOfWeek;
+    }
+
+    public TimeOfDay getTimeOfDay() {
+        return this.timeOfDay;
+    }
+    @Override
+    public String toString() {
+        return " TrainingSession { " +
+                group +
+                ", coach= " + coach +
+                ", dayOfWeek= " + dayOfWeek +
+                ", timeOfDay= " + timeOfDay +
+                '}';
+    }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        TrainingSession that = (TrainingSession) o;
+        return Objects.equals(group, that.group) &&
+                Objects.equals(coach, that.coach) &&
+                Objects.equals(dayOfWeek, that.dayOfWeek) &&
+                Objects.equals(timeOfDay, that.timeOfDay);
+    }
+    @Override
+    public int hashCode() {
+        return Objects.hash(group, coach, dayOfWeek, timeOfDay);
+    }
+}

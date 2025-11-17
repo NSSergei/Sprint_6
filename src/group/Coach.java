@@ -16,14 +16,23 @@ public class Coach {
     }
 
     public String getSurname() {
-        return surname;
+        return this.surname;
     }
 
     public String getName() {
-        return name;
+        return this.name;
     }
 
     public String getMiddleName() {
-        return middleName;
+        return this.middleName;
+    }
+
+    @Override
+    public String toString() {
+        return "Coach {" +
+                "firstName= " + surname + '\'' +
+                ", name= " + name + '\'' +
+                ", middleName= " + middleName +
+                "} ";
     }
 }
