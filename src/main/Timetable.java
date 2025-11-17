@@ -1,5 +1,6 @@
 package main;
 
+import com.sun.source.tree.Tree;
 import group.Age;
 import group.Coach;
 import group.Group;
@@ -11,25 +12,28 @@ import java.util.*;
 
 public class Timetable {
 
-    static Map<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> table = new HashMap<>();
+    private final Map<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> table = new HashMap<>();
 
     public TreeMap<TimeOfDay, List<TrainingSession>> getTodayTimeInfo(DayOfWeek today) {
         //должен будет выести расписание на сегодня
         //как реализовать, тоже непонятно, но сложность должна быть О(1)
         if (table.containsKey(today)) {
             return table.get(today);
+
         } else {
-            return null;
+            return new TreeMap<>();
         }
     }
 
-    public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
+    public TreeMap<TimeOfDay, List<TrainingSession>> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
         //Получение всех тренировок, начинающихся в конкретное время, за конкретный день недели.
         //как реализовать, тоже непонятно, но сложность должна быть О(1)
+        TreeMap<TimeOfDay,List<TrainingSession>> daySchedule = new TreeMap<>();
         if (table.get(dayOfWeek) == null) {
-            return null;
+            return new TreeMap<>();
         }
-        return table.get(dayOfWeek).get(timeOfDay);
+        daySchedule.put(timeOfDay,table.get(dayOfWeek).get(timeOfDay));
+        return daySchedule;
     }
 
 
@@ -55,7 +59,7 @@ public class Timetable {
     }
 
 
-    public static Map<Coach, Integer> getCountByCoaches() {
+    public  Map<Coach, Integer> getCountByCoaches() {
         Map<Coach, Integer> coachCountMap = new HashMap<>();
         for (DayOfWeek day : table.keySet()) {
             TreeMap<TimeOfDay, List<TrainingSession>> schedule = table.get(day);
@@ -82,7 +86,7 @@ public class Timetable {
         }
 
         public int getCount() {
-            return count;
+            return this.count;
         }
 
         @Override

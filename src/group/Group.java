@@ -15,15 +15,15 @@ public class Group {
     }
 
     public String getTitle() {
-        return title;
+        return this.title;
     }
 
     public Age getAge() {
-        return age;
+        return this.age;
     }
 
     public int getDuration() {
-        return duration;
+        return this.duration;
     }
 
     @Override

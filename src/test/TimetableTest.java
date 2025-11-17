@@ -32,7 +32,9 @@ public class TimetableTest {
         //Проверить, что за понедельник вернулось одно занятие
         Assertions.assertEquals(1,timetable.getTodayTimeInfo(DayOfWeek.MONDAY).size());
         //Проверить, что за вторник не вернулось занятий
-        Assertions.assertNull(timetable.getTodayTimeInfo(DayOfWeek.TUESDAY),"нет расписания на данный день");
+        Assertions.assertEquals(new TreeMap<>(),timetable.getTodayTimeInfo(DayOfWeek.TUESDAY),"нет расписания на " +
+                "данный " +
+                "день");
 
     }
 
@@ -79,7 +81,7 @@ public class TimetableTest {
         assertEquals(actualTimes,correctList);
 
         // Проверить, что за вторник не вернулось занятий
-        Assertions.assertNull(timetable.getTodayTimeInfo(DayOfWeek.TUESDAY));
+        Assertions.assertEquals(new TreeMap<>(),timetable.getTodayTimeInfo(DayOfWeek.TUESDAY));
 
     }
     @Test
